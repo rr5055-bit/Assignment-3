@@ -20,7 +20,7 @@ Use a dedicated test wallet funded with Sepolia ETH for gas. Keep `.env` and you
 ## Deliverables
 
 - The **pull request URL** for your completed work.
-- An **end-to-end demonstration recording**, submitted as an MP4 file or an accessible video link. Follow the recording requirements in the assignment PDF.
+- End-to-end demonstration video: [Blockchain_Assignment_3_yh4202](https://www.youtube.com/watch?v=KItkeT4mv9I) (YouTube, unlisted).
 
 ## Local checks
 
