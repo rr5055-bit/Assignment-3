@@ -16,55 +16,87 @@ contract LandPool {
     bool public liquidityInitialized;
 
     error NotImplemented();
+    error ZeroAddress();
+    error SameToken();
+    error NotAdmin();
+    error AlreadyInitialized();
+    error NotInitialized();
+    error WrongYear();
+    error ZeroAmount();
+    error InsufficientReserves();
+
+    event LiquidityInitialized(uint256 usdcAmount, uint256 landAmount);
+    event UsdcRequested(address indexed to, uint256 usdcAmount);
+    event Bought(address indexed buyer, uint256 landAmount, uint256 usdcPaid);
+    event YearAdvanced(uint256 newYear);
+    event Sold(address indexed seller, uint256 landAmount, uint256 usdcReceived);
+
+    uint256 private constant USDC_UNIT = 10 ** 6;
+
+    modifier onlyAdmin() {
+        if (msg.sender != admin) revert NotAdmin();
+        _;
+    }
+
+    modifier initialized() {
+        if (!liquidityInitialized) revert NotInitialized();
+        _;
+    }
 
     constructor(address usdcAddress, address landAddress, address adminAddress) {
-        // TODO(student): reject zero addresses and identical token addresses.
+        if (usdcAddress == address(0) || landAddress == address(0) || adminAddress == address(0)) {
+            revert ZeroAddress();
+        }
+        if (usdcAddress == landAddress) revert SameToken();
         usdc = IERC20(usdcAddress);
         land = IERC20(landAddress);
         admin = adminAddress;
     }
 
-    function initializeLiquidity() external {
-        // TODO(student): admin only, Year 0, exactly once. Call mintInitialSupply()
-        // on BOTH configured tokens, creating 1,000 mock USDC and 100 LAND
-        // directly in this pool. Set liquidityInitialized atomically.
-        // If either mint fails, both token supplies and this flag must roll back.
-        // Use the token contracts' typed interfaces for these calls.
-        revert NotImplemented();
+    function initializeLiquidity() external onlyAdmin {
+        if (currentYear != 0) revert WrongYear();
+        if (liquidityInitialized) revert AlreadyInitialized();
+        liquidityInitialized = true;
+        // If either mint reverts, the whole transaction (both mints and the flag) rolls back.
+        MockUSDC(address(usdc)).mintInitialSupply();
+        LandToken(address(land)).mintInitialSupply();
+        emit LiquidityInitialized(usdc.balanceOf(address(this)), land.balanceOf(address(this)));
     }
 
-    function requestUsdc(uint256 usdcAmount) external {
-        // TODO(student): admin only, after initialization, positive USDC BASE units.
-        // Transfer exactly usdcAmount from reserves to msg.sender; never mint.
-        // Reject requests above the available USDC balance without changing balances.
-        // Repeat requests are allowed in either year, limited by remaining reserves.
-        revert NotImplemented();
+    function requestUsdc(uint256 usdcAmount) external onlyAdmin initialized {
+        if (usdcAmount == 0) revert ZeroAmount();
+        if (usdcAmount > usdc.balanceOf(address(this))) revert InsufficientReserves();
+        usdc.safeTransfer(msg.sender, usdcAmount);
+        emit UsdcRequested(msg.sender, usdcAmount);
     }
 
     function pricePerLand() public view returns (uint256) {
-        // TODO(student): return 1 * 10**6 at Year 0, 5 * 10**6 at Year 5.
-        // Return mock USDC BASE UNITS per whole LAND, never a floating value.
-        revert NotImplemented();
+        return currentYear == 5 ? 5 * USDC_UNIT : 1 * USDC_UNIT;
     }
 
-    function buy(uint256 landAmount) external {
-        // TODO(student): liquidity initialized, Year 0 only, positive quantity, enough LAND.
-        // Payment = whole LAND quantity * pricePerLand() (USDC base units).
-        // Take approved USDC from msg.sender and send LAND in ONE transaction.
-        // Use SafeERC20; any failed leg must revert the entire swap.
-        revert NotImplemented();
+    function buy(uint256 landAmount) external initialized {
+        if (currentYear != 0) revert WrongYear();
+        if (landAmount == 0) revert ZeroAmount();
+        if (landAmount > land.balanceOf(address(this))) revert InsufficientReserves();
+        uint256 payment = landAmount * pricePerLand();
+        usdc.safeTransferFrom(msg.sender, address(this), payment);
+        land.safeTransfer(msg.sender, landAmount);
+        emit Bought(msg.sender, landAmount, payment);
     }
 
-    function advanceFiveYears() external {
-        // TODO(student): admin only, liquidity initialized, Year 0 -> Year 5 exactly once.
-        // Change only the phase; neither token should move.
-        revert NotImplemented();
+    function advanceFiveYears() external onlyAdmin initialized {
+        if (currentYear != 0) revert WrongYear();
+        currentYear = 5;
+        emit YearAdvanced(5);
     }
 
-    function sell(uint256 landAmount) external {
-        // TODO(student): liquidity initialized, Year 5 only, positive quantity, enough USDC.
-        // Take approved LAND from msg.sender, then pay USDC atomically.
-        // No arbitrary tokens, variable market prices, or on-chain reset.
-        revert NotImplemented();
+    function sell(uint256 landAmount) external initialized {
+        if (currentYear != 5) revert WrongYear();
+        if (landAmount == 0) revert ZeroAmount();
+        uint256 payout = landAmount * pricePerLand();
+        if (payout > usdc.balanceOf(address(this))) revert InsufficientReserves();
+        land.safeTransferFrom(msg.sender, address(this), landAmount);
+        usdc.safeTransfer(msg.sender, payout);
+        emit Sold(msg.sender, landAmount, payout);
     }
 }
