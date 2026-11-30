@@ -1,5 +1,4 @@
 import { existsSync } from "node:fs";
-import { JsonRpcProvider } from "ethers";
 
 export async function checkSepolia() {
   if (existsSync(".env")) process.loadEnvFile(".env");
@@ -15,16 +14,21 @@ export async function checkSepolia() {
   if (!/^0x[0-9a-fA-F]{64}$/.test(key)) {
     throw new Error("SEPOLIA_PRIVATE_KEY must be 0x followed by 64 hex digits.");
   }
-  const provider = new JsonRpcProvider(url);
   try {
-    const chainId = BigInt(await provider.send("eth_chainId", []));
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_chainId", params: [] }),
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!response.ok) throw new Error("RPC request failed");
+    const result = await response.json();
+    const chainId = BigInt(result.result);
     if (chainId !== 11155111n) throw new Error("RPC chain ID is not Sepolia (11155111). No transactions sent.");
   } catch (error) {
-    // Do not print provider errors containing the private Alchemy URL.
+    // Do not print RPC errors containing the private Alchemy URL.
     if (error.message.startsWith("RPC chain ID")) throw error;
     throw new Error("Could not verify Sepolia RPC. Check your Alchemy URL and connection. No transactions sent.");
-  } finally {
-    provider.destroy();
   }
 }
 

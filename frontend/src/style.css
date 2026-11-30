@@ -26,6 +26,7 @@ button:hover:not(:disabled) { background: var(--navy); }
 button:disabled { opacity: .45; cursor: not-allowed; }
 :focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
 .wallet-card { border-radius: 18px; padding: 28px 32px; background: var(--navy); color: white; border-top: 4px solid var(--cyan); }
+.balance-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .section-heading { justify-content: space-between; margin-bottom: 22px; }
 .wallet-card .section-heading { margin-bottom: 8px; }
 .light-button { background: transparent; border-color: var(--muted); color: white; }
@@ -71,6 +72,7 @@ a { color: var(--blue); }
   .page-header { align-items: flex-start; flex-direction: column; gap: 20px; }
   .wallet-actions { flex-wrap: wrap; gap: 12px; }
   .workspace { grid-template-columns: 1fr; gap: 16px; }
+  .balance-overview { grid-template-columns: 1fr; gap: 16px; }
   .wallet-card, .panel { padding: 22px; }
   .balances { gap: 16px; }
   .balances > div + div { padding-left: 20px; }
