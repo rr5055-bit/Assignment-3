@@ -25,9 +25,10 @@ button { border: 1px solid transparent; border-radius: 9px; padding: 12px 17px; 
 button:hover:not(:disabled) { background: var(--navy); }
 button:disabled { opacity: .45; cursor: not-allowed; }
 :focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+.holdings { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .wallet-card { border-radius: 18px; padding: 28px 32px; background: var(--navy); color: white; border-top: 4px solid var(--cyan); }
 .section-heading { justify-content: space-between; margin-bottom: 22px; }
-.wallet-card .section-heading { margin-bottom: 8px; }
+.wallet-card .section-heading { margin-bottom: 8px; min-height: 42px; }
 .light-button { background: transparent; border-color: var(--muted); color: white; }
 .light-button:hover:not(:disabled) { background: var(--blue); }
 .account { font-size: 13px; color: var(--pale); overflow-wrap: anywhere; }
@@ -70,7 +71,7 @@ a { color: var(--blue); }
   main { width: calc(100% - 32px); padding-top: 24px; }
   .page-header { align-items: flex-start; flex-direction: column; gap: 20px; }
   .wallet-actions { flex-wrap: wrap; gap: 12px; }
-  .workspace { grid-template-columns: 1fr; gap: 16px; }
+  .workspace, .holdings { grid-template-columns: 1fr; gap: 16px; }
   .wallet-card, .panel { padding: 22px; }
   .balances { gap: 16px; }
   .balances > div + div { padding-left: 20px; }
