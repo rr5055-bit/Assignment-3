@@ -17,4 +17,12 @@ export const poolAbi = [
   "function sell(uint256)",
   "function advanceFiveYears()",
   "error NotImplemented()",
+  "error NotAdmin()",
+  "error NotInitialized()",
+  "error AlreadyInitialized()",
+  "error ZeroAmount()",
+  "error InsufficientReserves()",
+  "error InsufficientBalance()",
+  "error InsufficientAllowance()",
+  "error WrongYear()",
 ];
