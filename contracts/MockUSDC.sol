@@ -7,24 +7,30 @@ contract MockUSDC is ERC20 {
     address public immutable admin;
     address public pool;
     bool public supplyMinted;
-    error NotImplemented();
+
+    error ZeroAddress();
+    error NotAdmin();
+    error PoolAlreadySet();
+    error NotPool();
+    error SupplyAlreadyMinted();
 
     constructor(address adminAddress) ERC20("Mock USDC", "mUSDC") {
-        // TODO(student): reject a zero admin. Start with ZERO supply.
+        if (adminAddress == address(0)) revert ZeroAddress();
         admin = adminAddress;
     }
 
     function setPool(address poolAddress) external {
-        // TODO(student): admin only; set a nonzero pool contract exactly once.
-        // Deployment wires this permission before the app initializes liquidity.
-        revert NotImplemented();
+        if (msg.sender != admin) revert NotAdmin();
+        if (poolAddress == address(0)) revert ZeroAddress();
+        if (pool != address(0)) revert PoolAlreadySet();
+        pool = poolAddress;
     }
 
     function mintInitialSupply() external {
-        // TODO(student): only the configured pool, exactly once.
-        // Mint exactly 1,000 mock USDC (1_000 * 10**6 base units) directly to pool.
-        // Record supplyMinted; never allow arbitrary amounts or later minting.
-        revert NotImplemented();
+        if (pool == address(0) || msg.sender != pool) revert NotPool();
+        if (supplyMinted) revert SupplyAlreadyMinted();
+        supplyMinted = true;
+        _mint(pool, 1_000 * 10 ** 6);
     }
 
     function decimals() public pure override returns (uint8) {
