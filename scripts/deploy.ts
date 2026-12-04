@@ -12,16 +12,25 @@ const [deployer] = await ethers.getSigners();
 const owner = await deployer.getAddress();
 console.log(`Deploying for student/admin ${owner}`);
 
-const usdc = await ethers.deployContract("MockUSDC", [owner]);
+// Use the RPC fee quote rather than a fixed priority-fee default.
+const gasPrice = BigInt(await ethers.provider.send("eth_gasPrice", []));
+const fees = { maxFeePerGas: gasPrice * 3n, maxPriorityFeePerGas: gasPrice };
+const resumeUsdc = process.env.RESUME_USDC_ADDRESS;
+const usdc = resumeUsdc
+  ? await ethers.getContractAt("MockUSDC", resumeUsdc, deployer)
+  : await ethers.deployContract("MockUSDC", [owner], fees);
+if (resumeUsdc && (await usdc.admin() !== owner || await usdc.pool() !== ethers.ZeroAddress || await usdc.totalSupply() !== 0n)) {
+  throw new Error("Resumed USDC must belong to this admin, be unbound, and have zero supply.");
+}
 await usdc.waitForDeployment();
-const land = await ethers.deployContract("LandToken", [owner]);
+const land = await ethers.deployContract("LandToken", [owner], fees);
 await land.waitForDeployment();
-const pool = await ethers.deployContract("LandPool", [await usdc.getAddress(), await land.getAddress(), owner]);
+const pool = await ethers.deployContract("LandPool", [await usdc.getAddress(), await land.getAddress(), owner], fees);
 await pool.waitForDeployment();
 const poolAddress = await pool.getAddress();
 for (const transaction of [
-  () => usdc.setPool(poolAddress),
-  () => land.setPool(poolAddress),
+  () => usdc.setPool(poolAddress, fees),
+  () => land.setPool(poolAddress, fees),
 ]) {
   const tx = await transaction();
   console.log(`Confirming ${tx.hash}`);
@@ -44,7 +53,7 @@ if (checks.some((value, i) => value !== expected[i])) {
 const publicConfig = {
   chainId: 11155111, usdc: await usdc.getAddress(), land: await land.getAddress(), pool: poolAddress,
   deploymentTransactions: {
-    usdc: usdc.deploymentTransaction()?.hash,
+    usdc: usdc.deploymentTransaction()?.hash ?? process.env.RESUME_USDC_TX,
     land: land.deploymentTransaction()?.hash,
     pool: pool.deploymentTransaction()?.hash,
   },

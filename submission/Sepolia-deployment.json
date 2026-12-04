@@ -1,0 +1,11 @@
+{
+  "chainId": 11155111,
+  "usdc": "0xa349a35c36ACb5F228159CfF1235a049b84fBE7C",
+  "land": "0x76CAE3f0AB63D024E4634d650510a2AFe68ED2b0",
+  "pool": "0xE6ea4A963Af113ab65057f38b2550Ea4Aaf3F9cA",
+  "deploymentTransactions": {
+    "usdc": "0x51110374eeb12e97da524198cc5c046a5d1dc0b869fcd1a6743777ffb4bdc999",
+    "land": "0x2eda2e7d4614ed61e75528ca6d85683cef6b2df8ac7c5d99ea43951de2fbabdd",
+    "pool": "0xc61ab1df7683c593d5b01c599ccba1aa2c661d4f71143a5b1057148b373c0183"
+  }
+}

@@ -22,14 +22,17 @@ With Node 26.7.0, `npm run compile` succeeded and `npm test` reported **15 passi
 
 The 100 mock USDC paid for the sale comes from the pool's existing reserves, not from new minting. After the request, the pool has 900 USDC; buying 20 LAND adds 20 USDC, and selling those tokens later removes 100 USDC, leaving 820 USDC and 100 LAND. Advancing the year changes the price but does not add money to the pool.
 
-## Sepolia demonstration - not completed yet
+## Sepolia deployment and demonstration
 
-This section must be filled with the actual deployment and recording results before submission. Local tests are complete; they are not a substitute for the required Sepolia video.
+This section must be filled with the actual deployment and recording results before submission. Local tests and Sepolia deployment are complete. Liquidity is still uninitialized; the required continuous demonstration video remains to be recorded.
 
-- MockUSDC address: pending deployment
-- LAND address: pending deployment
-- LandPool address: pending deployment
-- Deployment transaction hashes: pending deployment
+- MockUSDC address: `0xa349a35c36ACb5F228159CfF1235a049b84fBE7C`
+- LAND address: `0x76CAE3f0AB63D024E4634d650510a2AFe68ED2b0`
+- LandPool address: `0xE6ea4A963Af113ab65057f38b2550Ea4Aaf3F9cA`
+- Deployment transactions:
+  - usdc: https://sepolia.etherscan.io/tx/0x51110374eeb12e97da524198cc5c046a5d1dc0b869fcd1a6743777ffb4bdc999
+  - land: https://sepolia.etherscan.io/tx/0x2eda2e7d4614ed61e75528ca6d85683cef6b2df8ac7c5d99ea43951de2fbabdd
+  - pool: https://sepolia.etherscan.io/tx/0xc61ab1df7683c593d5b01c599ccba1aa2c661d4f71143a5b1057148b373c0183
 - USDC approval Etherscan link: pending recording
 - Buy Etherscan link: pending recording
 - Year change Etherscan link: pending recording
