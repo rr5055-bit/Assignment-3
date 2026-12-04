@@ -12,9 +12,6 @@
 - [Advance five years](https://sepolia.etherscan.io/tx/0x8b7b6f356342254569a46ec497232fd23a8d48018135a6e4c674b830b7082d02)
 - [Sell 20 LAND](https://sepolia.etherscan.io/tx/0xa9cbed77cf87d9de370e910f7d786ff8acc3b0580946d1ffbb9f37432e1d2a74)
 
-## Demo video
-[video](video/blchain1.mp4)
-
 ## Test results
 15 passing:
 
