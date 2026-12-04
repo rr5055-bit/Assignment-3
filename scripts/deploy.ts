@@ -19,6 +19,12 @@ await land.waitForDeployment();
 const pool = await ethers.deployContract("LandPool", [await usdc.getAddress(), await land.getAddress(), owner]);
 await pool.waitForDeployment();
 const poolAddress = await pool.getAddress();
+for (const [label, contract] of [["MockUSDC", usdc], ["LandToken", land], ["LandPool", pool]] as const) {
+  const tx = contract.deploymentTransaction();
+  console.log(`${label}: ${await contract.getAddress()}`);
+  if (tx) console.log(`${label} deployment: https://sepolia.etherscan.io/tx/${tx.hash}`);
+}
+
 for (const transaction of [
   () => usdc.setPool(poolAddress),
   () => land.setPool(poolAddress),
