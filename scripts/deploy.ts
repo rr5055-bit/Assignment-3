@@ -41,7 +41,15 @@ if (checks.some((value, i) => value !== expected[i])) {
 }
 // No tokens are minted or distributed during deployment. Initialize from the UI.
 // Publish only after every check passes. ABIs are bundled separately in frontend/src/abis.js.
-const publicConfig = { chainId: 11155111, usdc: await usdc.getAddress(), land: await land.getAddress(), pool: poolAddress };
+const publicConfig = {
+  chainId: 11155111, usdc: await usdc.getAddress(), land: await land.getAddress(), pool: poolAddress,
+  deploymentTransactions: {
+    usdc: usdc.deploymentTransaction()?.hash,
+    land: land.deploymentTransaction()?.hash,
+    pool: pool.deploymentTransaction()?.hash,
+  },
+};
+console.log("Public deployment record:", JSON.stringify(publicConfig, null, 2));
 await mkdir("frontend/public", { recursive: true });
 await writeFile("frontend/public/deployment.json.tmp", JSON.stringify(publicConfig, null, 2) + "\n");
 await rename("frontend/public/deployment.json.tmp", "frontend/public/deployment.json");

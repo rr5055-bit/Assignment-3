@@ -1,21 +1,71 @@
 # Assignment 3 - LAND Token Exchange
 
-Build a two-token trading simulation on Ethereum Sepolia using Solidity, Hardhat, Alchemy, and MetaMask. The frontend and deployment setup are provided.
+**Name:** RenYu Wu
 
-Read the **assignment instructions PDF** for the full requirements, setup details, and demonstration steps.
+**NetID:** rw4057
 
-## High-level steps
+**Branch:** students/RenYu_Wu
 
-1. Fork this repository, clone your fork, and create a branch for your submission.
-2. Install the dependencies and configure your Alchemy Sepolia endpoint and test-wallet credentials in `.env`.
-3. Complete the smart contract TODOs and the pending tests, then compile and run the tests.
-4. Deploy the contracts to Sepolia. Add the printed pool address to `.env` as `VITE_POOL_ADDRESS`.
-5. Start the provided frontend, connect your deployment wallet, and complete the demonstration described in the assignment PDF.
-6. Push your completed work to your fork and open a pull request to the original repository.
+## Implementation
 
-Use a dedicated test wallet funded with Sepolia ETH for gas. Keep `.env` and your private keys out of Git and your recording.
+I completed MockUSDC, LandToken, and LandPool using the provided interfaces. The admin can bind each token to the pool once, and only that pool can mint the fixed supply. USDC uses six decimals and LAND uses zero, so all prices and payments are calculated with integer base units.
 
-## Deliverables
+The pool starts at Year 0. Buying transfers USDC into the pool and LAND to the buyer in the same transaction. The admin can advance to Year 5 once, which changes the price without moving any tokens. Selling then transfers LAND back and pays USDC from the pool. Failed operations revert, including a failure during either initial mint.
 
-- The **pull request URL** for your completed work.
-- An **end-to-end demonstration recording**, submitted as an MP4 file or an accessible video link. Follow the recording requirements in the assignment PDF.
+I also added pool reserve balances to the supplied frontend so the recording can show both sides of each trade. The deployment script saves the public deployment transaction hashes along with the contract addresses.
+
+## Test results
+
+With Node 26.7.0, `npm run compile` succeeded and `npm test` reported **15 passing tests, with no pending tests**, on December 3, 2026. The tests check permissions, one-time minting, initialization rollback, exact USDC base units, reserves, approvals, balances, and the complete trading sequence. See [test results](submission/Test-results.txt).
+
+## Where the sale payment comes from
+
+The 100 mock USDC paid for the sale comes from the pool's existing reserves, not from new minting. After the request, the pool has 900 USDC; buying 20 LAND adds 20 USDC, and selling those tokens later removes 100 USDC, leaving 820 USDC and 100 LAND. Advancing the year changes the price but does not add money to the pool.
+
+## Sepolia demonstration - not completed yet
+
+This section must be filled with the actual deployment and recording results before submission. Local tests are complete; they are not a substitute for the required Sepolia video.
+
+- MockUSDC address: pending deployment
+- LAND address: pending deployment
+- LandPool address: pending deployment
+- Deployment transaction hashes: pending deployment
+- USDC approval Etherscan link: pending recording
+- Buy Etherscan link: pending recording
+- Year change Etherscan link: pending recording
+- LAND approval Etherscan link: pending recording
+- Sell Etherscan link: pending recording
+- Video filename or accessible link: pending recording
+
+| Stage | Observed wallet USDC | Observed wallet LAND | Observed pool USDC | Observed pool LAND |
+| --- | --- | --- | --- | --- |
+| Initialize pool | Pending | Pending | Pending | Pending |
+| Request 100 USDC | Pending | Pending | Pending | Pending |
+| Buy 20 LAND | Pending | Pending | Pending | Pending |
+| Advance five years | Pending | Pending | Pending | Pending |
+| Sell 20 LAND | Pending | Pending | Pending | Pending |
+
+See [recording checklist](submission/Recording-checklist.md) for the required sequence and expected balances.
+
+## Run locally
+
+```sh
+nvm use
+npm ci
+npm run compile
+npm test
+```
+
+For Sepolia, configure the Alchemy Ethereum Sepolia HTTPS URL and dedicated test-wallet key in the ignored `.env` file. Do not commit that file or show it in a recording.
+
+```sh
+npm run deploy:sepolia
+# Set VITE_POOL_ADDRESS in .env to the printed pool address.
+npm run dev
+```
+
+Connect the same wallet in MetaMask on Sepolia. Start the recording before initializing liquidity. The historical Year 0 view does not reset the on-chain state.
+
+## Course repository
+
+Original scaffold: https://github.com/rr5055-bit/Assignment-3
