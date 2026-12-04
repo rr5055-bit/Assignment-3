@@ -7,24 +7,32 @@ contract LandToken is ERC20 {
     address public immutable admin;
     address public pool;
     bool public supplyMinted;
-    error NotImplemented();
+
+    error ZeroAddress();
+    error NotAdmin();
+    error NotPool();
+    error PoolAlreadySet();
+    error SupplyAlreadyMinted();
 
     constructor(address adminAddress) ERC20("Land Token", "LAND") {
-        // TODO(student): reject a zero admin. Start with ZERO supply.
+        if (adminAddress == address(0)) revert ZeroAddress();
         admin = adminAddress;
     }
 
+    /// @notice Admin binds the single pool allowed to mint. Can only happen once.
     function setPool(address poolAddress) external {
-        // TODO(student): admin only; set a nonzero pool contract exactly once.
-        // Deployment wires this permission before the app initializes liquidity.
-        revert NotImplemented();
+        if (msg.sender != admin) revert NotAdmin();
+        if (poolAddress == address(0)) revert ZeroAddress();
+        if (pool != address(0)) revert PoolAlreadySet();
+        pool = poolAddress;
     }
 
+    /// @notice One-time mint of 100 whole LAND (0 decimals) to the pool.
     function mintInitialSupply() external {
-        // TODO(student): only the configured pool, exactly once.
-        // Mint exactly 100 whole LAND directly to pool.
-        // Record supplyMinted; never allow arbitrary amounts or later minting.
-        revert NotImplemented();
+        if (msg.sender != pool || pool == address(0)) revert NotPool();
+        if (supplyMinted) revert SupplyAlreadyMinted();
+        supplyMinted = true;
+        _mint(msg.sender, 100);
     }
 
     function decimals() public pure override returns (uint8) {
