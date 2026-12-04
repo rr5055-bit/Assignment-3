@@ -16,7 +16,7 @@ I also added pool reserve balances to the supplied frontend so the recording can
 
 ## Test results
 
-With Node 26.7.0, `npm run compile` succeeded and `npm test` reported **15 passing tests, with no pending tests**, on December 3, 2026. The tests check permissions, one-time minting, initialization rollback, exact USDC base units, reserves, approvals, balances, and the complete trading sequence. See [test results](submission/Test-results.txt).
+With Node 26.7.0, `npm run compile` succeeded and `npm test` reported **15 passing tests, with no pending tests**, on December 3, 2026. The tests check permissions, one-time minting, initialization rollback, exact USDC base units, reserves, approvals, balances, and the complete trading sequence. See [test results](submission/Test-results.txt) and the [full test output](submission/Test-output.txt), captured again on December 4, 2026 (15 passing, no pending tests).
 
 ## Where the sale payment comes from
 
@@ -24,7 +24,7 @@ The 100 mock USDC paid for the sale comes from the pool's existing reserves, not
 
 ## Sepolia deployment and demonstration
 
-This section must be filled with the actual deployment and recording results before submission. Local tests and Sepolia deployment are complete. Liquidity is still uninitialized; the required continuous demonstration video remains to be recorded.
+The deployment records below are complete. Trading links, observed demonstration balances, and the video will be added after the recording. Local tests and Sepolia deployment are complete. Liquidity is still uninitialized; the required continuous demonstration video remains to be recorded.
 
 - MockUSDC address: `0xa349a35c36ACb5F228159CfF1235a049b84fBE7C`
 - LAND address: `0x76CAE3f0AB63D024E4634d650510a2AFe68ED2b0`
@@ -49,6 +49,10 @@ This section must be filled with the actual deployment and recording results bef
 | Sell 20 LAND | Pending | Pending | Pending | Pending |
 
 See [recording checklist](submission/Recording-checklist.md) for the required sequence and expected balances.
+
+## Verified pre-demo state
+
+At Sepolia block 12,272,216, the pool was at Year 0 with liquidity not yet initialized. Both the admin wallet and pool held zero mock USDC and zero LAND. This is the fresh state before the required demonstration, not the final trading result. See [on-chain state](submission/Pre-demo-state.json).
 
 ## Run locally
 
