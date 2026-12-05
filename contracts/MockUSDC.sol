@@ -9,22 +9,29 @@ contract MockUSDC is ERC20 {
     bool public supplyMinted;
     error NotImplemented();
 
+    // Fixed supply: 1,000 mock USDC with 6 decimals.
+    uint256 private constant INITIAL_SUPPLY = 1_000 * 10 ** 6;
+
     constructor(address adminAddress) ERC20("Mock USDC", "mUSDC") {
-        // TODO(student): reject a zero admin. Start with ZERO supply.
+        require(adminAddress != address(0), "MockUSDC: zero admin");
         admin = adminAddress;
+        // No tokens are minted here, so the supply starts at zero.
     }
 
     function setPool(address poolAddress) external {
-        // TODO(student): admin only; set a nonzero pool contract exactly once.
-        // Deployment wires this permission before the app initializes liquidity.
-        revert NotImplemented();
+        require(msg.sender == admin, "MockUSDC: only admin");
+        require(pool == address(0), "MockUSDC: pool already set");
+        require(poolAddress != address(0), "MockUSDC: zero pool");
+        require(poolAddress.code.length > 0, "MockUSDC: pool must be a contract");
+        pool = poolAddress;
     }
 
     function mintInitialSupply() external {
-        // TODO(student): only the configured pool, exactly once.
-        // Mint exactly 1,000 mock USDC (1_000 * 10**6 base units) directly to pool.
-        // Record supplyMinted; never allow arbitrary amounts or later minting.
-        revert NotImplemented();
+        require(pool != address(0), "MockUSDC: pool not set");
+        require(msg.sender == pool, "MockUSDC: only pool");
+        require(!supplyMinted, "MockUSDC: supply already minted");
+        supplyMinted = true;
+        _mint(pool, INITIAL_SUPPLY);
     }
 
     function decimals() public pure override returns (uint8) {

@@ -9,22 +9,29 @@ contract LandToken is ERC20 {
     bool public supplyMinted;
     error NotImplemented();
 
+    // Fixed supply: 100 whole LAND (0 decimals).
+    uint256 private constant INITIAL_SUPPLY = 100;
+
     constructor(address adminAddress) ERC20("Land Token", "LAND") {
-        // TODO(student): reject a zero admin. Start with ZERO supply.
+        require(adminAddress != address(0), "LandToken: zero admin");
         admin = adminAddress;
+        // No tokens are minted here, so the supply starts at zero.
     }
 
     function setPool(address poolAddress) external {
-        // TODO(student): admin only; set a nonzero pool contract exactly once.
-        // Deployment wires this permission before the app initializes liquidity.
-        revert NotImplemented();
+        require(msg.sender == admin, "LandToken: only admin");
+        require(pool == address(0), "LandToken: pool already set");
+        require(poolAddress != address(0), "LandToken: zero pool");
+        require(poolAddress.code.length > 0, "LandToken: pool must be a contract");
+        pool = poolAddress;
     }
 
     function mintInitialSupply() external {
-        // TODO(student): only the configured pool, exactly once.
-        // Mint exactly 100 whole LAND directly to pool.
-        // Record supplyMinted; never allow arbitrary amounts or later minting.
-        revert NotImplemented();
+        require(pool != address(0), "LandToken: pool not set");
+        require(msg.sender == pool, "LandToken: only pool");
+        require(!supplyMinted, "LandToken: supply already minted");
+        supplyMinted = true;
+        _mint(pool, INITIAL_SUPPLY);
     }
 
     function decimals() public pure override returns (uint8) {
