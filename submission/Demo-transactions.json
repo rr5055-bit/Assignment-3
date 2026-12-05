@@ -1,0 +1,79 @@
+{
+  "network": "Sepolia",
+  "chainId": 11155111,
+  "owner": "0xC537371C2099a6cef383ba6Fc05C242F3622E5Ae",
+  "pool": "0xE6ea4A963Af113ab65057f38b2550Ea4Aaf3F9cA",
+  "verifiedAt": "2026-12-05T02:31:42.118Z",
+  "transactions": [
+    {
+      "stage": "Initialize pool",
+      "hash": "0x8538a3e201f79ccb00440c917574f72280ad3a4469a9fa90d9f87db16844c640",
+      "status": 1,
+      "blockNumber": 12273254,
+      "walletUSDC": "0.0",
+      "walletLAND": "0",
+      "poolUSDC": "1000.0",
+      "poolLAND": "100"
+    },
+    {
+      "stage": "Request 100 USDC",
+      "hash": "0xd508ca227fa4d1bcee30cc600082f7f92e0add6c01fd776c943609dd07be9186",
+      "status": 1,
+      "blockNumber": 12273257,
+      "walletUSDC": "100.0",
+      "walletLAND": "0",
+      "poolUSDC": "900.0",
+      "poolLAND": "100"
+    },
+    {
+      "stage": "Approve USDC",
+      "hash": "0xf9ecdd5fdd476160fd68eed31a2e6d2b63b92e8a6f8d337d95c50e8470dea81d",
+      "status": 1,
+      "blockNumber": 12273259,
+      "walletUSDC": "100.0",
+      "walletLAND": "0",
+      "poolUSDC": "900.0",
+      "poolLAND": "100"
+    },
+    {
+      "stage": "Buy 20 LAND",
+      "hash": "0x117e667be9c66af14d7c374d70618a5a6070ef105d2251d337f24c488329dff1",
+      "status": 1,
+      "blockNumber": 12273262,
+      "walletUSDC": "80.0",
+      "walletLAND": "20",
+      "poolUSDC": "920.0",
+      "poolLAND": "80"
+    },
+    {
+      "stage": "Advance five years",
+      "hash": "0x0bea3ea1aef511c4de84981960143d811d04c42e587355dafd75fe4bb6aad753",
+      "status": 1,
+      "blockNumber": 12273264,
+      "walletUSDC": "80.0",
+      "walletLAND": "20",
+      "poolUSDC": "920.0",
+      "poolLAND": "80"
+    },
+    {
+      "stage": "Approve LAND",
+      "hash": "0x691c59809a5c77a6edf476fa151a9998b0be8acbb63c499ca98ad71b5299bdb5",
+      "status": 1,
+      "blockNumber": 12273266,
+      "walletUSDC": "80.0",
+      "walletLAND": "20",
+      "poolUSDC": "920.0",
+      "poolLAND": "80"
+    },
+    {
+      "stage": "Sell 20 LAND",
+      "hash": "0x3a242d501a3dcbcf453d2ea9c68db9eb6fe4382b2a089af36f66ec4857036f24",
+      "status": 1,
+      "blockNumber": 12273267,
+      "walletUSDC": "180.0",
+      "walletLAND": "0",
+      "poolUSDC": "820.0",
+      "poolLAND": "100"
+    }
+  ]
+}

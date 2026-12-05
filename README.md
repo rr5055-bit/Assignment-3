@@ -24,7 +24,7 @@ The 100 mock USDC paid for the sale comes from the pool's existing reserves, not
 
 ## Sepolia deployment and demonstration
 
-The deployment records below are complete. Trading links, observed demonstration balances, and the video will be added after the recording. Local tests and Sepolia deployment are complete. Liquidity is still uninitialized; the required continuous demonstration video remains to be recorded.
+All seven demonstration transactions succeeded on Sepolia. The balances below were verified from the chain at each transaction’s block. See [transaction and balance records](submission/Demo-transactions.json). The demonstration video has been recorded; its filename or link is still to be added.
 
 - MockUSDC address: `0xa349a35c36ACb5F228159CfF1235a049b84fBE7C`
 - LAND address: `0x76CAE3f0AB63D024E4634d650510a2AFe68ED2b0`
@@ -33,20 +33,22 @@ The deployment records below are complete. Trading links, observed demonstration
   - usdc: https://sepolia.etherscan.io/tx/0x51110374eeb12e97da524198cc5c046a5d1dc0b869fcd1a6743777ffb4bdc999
   - land: https://sepolia.etherscan.io/tx/0x2eda2e7d4614ed61e75528ca6d85683cef6b2df8ac7c5d99ea43951de2fbabdd
   - pool: https://sepolia.etherscan.io/tx/0xc61ab1df7683c593d5b01c599ccba1aa2c661d4f71143a5b1057148b373c0183
-- USDC approval Etherscan link: pending recording
-- Buy Etherscan link: pending recording
-- Year change Etherscan link: pending recording
-- LAND approval Etherscan link: pending recording
-- Sell Etherscan link: pending recording
-- Video filename or accessible link: pending recording
+- Initialize pool: https://sepolia.etherscan.io/tx/0x8538a3e201f79ccb00440c917574f72280ad3a4469a9fa90d9f87db16844c640
+- Request 100 USDC: https://sepolia.etherscan.io/tx/0xd508ca227fa4d1bcee30cc600082f7f92e0add6c01fd776c943609dd07be9186
+- Approve USDC: https://sepolia.etherscan.io/tx/0xf9ecdd5fdd476160fd68eed31a2e6d2b63b92e8a6f8d337d95c50e8470dea81d
+- Buy 20 LAND: https://sepolia.etherscan.io/tx/0x117e667be9c66af14d7c374d70618a5a6070ef105d2251d337f24c488329dff1
+- Advance five years: https://sepolia.etherscan.io/tx/0x0bea3ea1aef511c4de84981960143d811d04c42e587355dafd75fe4bb6aad753
+- Approve LAND: https://sepolia.etherscan.io/tx/0x691c59809a5c77a6edf476fa151a9998b0be8acbb63c499ca98ad71b5299bdb5
+- Sell 20 LAND: https://sepolia.etherscan.io/tx/0x3a242d501a3dcbcf453d2ea9c68db9eb6fe4382b2a089af36f66ec4857036f24
+- Video filename or accessible link: awaiting file details
 
 | Stage | Observed wallet USDC | Observed wallet LAND | Observed pool USDC | Observed pool LAND |
 | --- | --- | --- | --- | --- |
-| Initialize pool | Pending | Pending | Pending | Pending |
-| Request 100 USDC | Pending | Pending | Pending | Pending |
-| Buy 20 LAND | Pending | Pending | Pending | Pending |
-| Advance five years | Pending | Pending | Pending | Pending |
-| Sell 20 LAND | Pending | Pending | Pending | Pending |
+| Initialize pool | 0.0 | 0 | 1000.0 | 100 |
+| Request 100 USDC | 100.0 | 0 | 900.0 | 100 |
+| Buy 20 LAND | 80.0 | 20 | 920.0 | 80 |
+| Advance five years | 80.0 | 20 | 920.0 | 80 |
+| Sell 20 LAND | 180.0 | 0 | 820.0 | 100 |
 
 See [recording checklist](submission/Recording-checklist.md) for the required sequence and expected balances.
 

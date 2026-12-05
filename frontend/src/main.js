@@ -174,7 +174,11 @@ async function initializeLiquidity() {
   if (initialized || year !== 0n || account.toLowerCase() !== admin.toLowerCase()) {
     throw new Error("Only the admin can initialize liquidity, once at Year 0.");
   }
-  await confirm(() => pool.initializeLiquidity(), "Add initial liquidity");
+  // Leave room for wallet forwarding overhead during the two initial mints.
+  // Simulate first so a contract error is not hidden by a larger gas limit.
+  await pool.initializeLiquidity.staticCall();
+  const estimatedGas = await pool.initializeLiquidity.estimateGas();
+  await confirm(() => pool.initializeLiquidity({ gasLimit: estimatedGas * 2n }), "Add initial liquidity");
   await refresh();
   status("Liquidity added. Request mock USDC to start trading.", "success");
 }
