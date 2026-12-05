@@ -24,7 +24,7 @@ The 100 mock USDC paid for the sale comes from the pool's existing reserves, not
 
 ## Sepolia deployment and demonstration
 
-All seven demonstration transactions succeeded on Sepolia. The balances below were verified from the chain at each transaction’s block. See [transaction and balance records](submission/Demo-transactions.json). The demonstration video has been recorded; its filename or link is still to be added.
+All seven demonstration transactions succeeded on Sepolia. The balances below were verified from the chain at each transaction’s block. See [transaction and balance records](submission/Demo-transactions.json). Demonstration video: `blockchain_assignment3.mp4`, to be attached separately to the Brightspace submission.
 
 - MockUSDC address: `0xa349a35c36ACb5F228159CfF1235a049b84fBE7C`
 - LAND address: `0x76CAE3f0AB63D024E4634d650510a2AFe68ED2b0`
@@ -40,7 +40,7 @@ All seven demonstration transactions succeeded on Sepolia. The balances below we
 - Advance five years: https://sepolia.etherscan.io/tx/0x0bea3ea1aef511c4de84981960143d811d04c42e587355dafd75fe4bb6aad753
 - Approve LAND: https://sepolia.etherscan.io/tx/0x691c59809a5c77a6edf476fa151a9998b0be8acbb63c499ca98ad71b5299bdb5
 - Sell 20 LAND: https://sepolia.etherscan.io/tx/0x3a242d501a3dcbcf453d2ea9c68db9eb6fe4382b2a089af36f66ec4857036f24
-- Video filename or accessible link: awaiting file details
+- Video filename: `blockchain_assignment3.mp4` (separate Brightspace attachment).
 
 | Stage | Observed wallet USDC | Observed wallet LAND | Observed pool USDC | Observed pool LAND |
 | --- | --- | --- | --- | --- |
