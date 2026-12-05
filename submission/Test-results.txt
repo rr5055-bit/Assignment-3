@@ -1,0 +1,12 @@
+Local validation - December 3, 2026
+Node 26.7.0; Solidity 0.8.28; Hardhat 3.21.2
+npm run compile: PASS (3 Solidity files)
+npm test: PASS (15 passing, 0 pending)
+npm run build: PASS
+
+All 15 scenarios in test/LandPool.ts contain real assertions, including both
+initialization failure orders, one-time minting, access control, exact base-unit
+requests, reserve limits, allowance failures, rollback, phase restrictions,
+and the complete 100-USDC / 20-LAND sequence.
+
+These are LOCAL test results, not evidence of a Sepolia deployment or recording.

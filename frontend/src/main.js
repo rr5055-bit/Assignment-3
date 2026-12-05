@@ -73,6 +73,7 @@ async function refresh() {
   const values = await Promise.all([
     pool.currentYear(), pool.pricePerLand(), pool.admin(), pool.liquidityInitialized(),
     usdc.balanceOf(account), land.balanceOf(account),
+    usdc.balanceOf(deployment.pool), land.balanceOf(deployment.pool),
   ]);
   [year, price, admin, initialized] = values;
   if (![0n, 5n].includes(year) || price !== (year === 0n ? 1_000_000n : 5_000_000n)) {
@@ -81,6 +82,9 @@ async function refresh() {
   $("chain-year").textContent = year.toString();
   $("wallet-usdc").textContent = formatUnits(values[4], 6);
   $("wallet-land").textContent = values[5].toString();
+  $("pool-address").textContent = deployment.pool;
+  $("pool-usdc").textContent = formatUnits(values[6], 6);
+  $("pool-land").textContent = values[7].toString();
   ready = true;
   render();
 }
@@ -170,7 +174,11 @@ async function initializeLiquidity() {
   if (initialized || year !== 0n || account.toLowerCase() !== admin.toLowerCase()) {
     throw new Error("Only the admin can initialize liquidity, once at Year 0.");
   }
-  await confirm(() => pool.initializeLiquidity(), "Add initial liquidity");
+  // Leave room for wallet forwarding overhead during the two initial mints.
+  // Simulate first so a contract error is not hidden by a larger gas limit.
+  await pool.initializeLiquidity.staticCall();
+  const estimatedGas = await pool.initializeLiquidity.estimateGas();
+  await confirm(() => pool.initializeLiquidity({ gasLimit: estimatedGas * 2n }), "Add initial liquidity");
   await refresh();
   status("Liquidity added. Request mock USDC to start trading.", "success");
 }
