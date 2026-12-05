@@ -71,16 +71,21 @@ async function refresh() {
     throw new Error("Switch MetaMask to Ethereum Sepolia.");
   }
   const values = await Promise.all([
-    pool.currentYear(), pool.pricePerLand(), pool.admin(), pool.liquidityInitialized(),
-    usdc.balanceOf(account), land.balanceOf(account),
-  ]);
+  pool.currentYear(), pool.pricePerLand(), pool.admin(), pool.liquidityInitialized(),
+  usdc.balanceOf(account), land.balanceOf(account),
+  usdc.balanceOf(deployment.pool),
+  land.balanceOf(deployment.pool),
+]);
   [year, price, admin, initialized] = values;
   if (![0n, 5n].includes(year) || price !== (year === 0n ? 1_000_000n : 5_000_000n)) {
     throw new Error("Unexpected contract phase or price. Check the Solidity TODOs.");
   }
   $("chain-year").textContent = year.toString();
   $("wallet-usdc").textContent = formatUnits(values[4], 6);
-  $("wallet-land").textContent = values[5].toString();
+$("wallet-land").textContent = values[5].toString();
+
+$("pool-usdc").textContent = formatUnits(values[6], 6);
+$("pool-land").textContent = values[7].toString();
   ready = true;
   render();
 }
