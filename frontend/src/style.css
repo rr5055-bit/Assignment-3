@@ -28,6 +28,10 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .wallet-card { border-radius: 18px; padding: 28px 32px; background: var(--navy); color: white; border-top: 4px solid var(--cyan); }
 .section-heading { justify-content: space-between; margin-bottom: 22px; }
 .wallet-card .section-heading { margin-bottom: 8px; }
+.balance-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.pool-card { background: #12355b; }
+.pool-card .section-heading { min-height: 38px; }
+@media (max-width: 760px) { .balance-cards { grid-template-columns: 1fr; } }
 .light-button { background: transparent; border-color: var(--muted); color: white; }
 .light-button:hover:not(:disabled) { background: var(--blue); }
 .account { font-size: 13px; color: var(--pale); overflow-wrap: anywhere; }

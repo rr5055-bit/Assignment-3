@@ -17,6 +17,7 @@
         </div>
       </header>
 
+      <div class="balance-cards">
       <section class="wallet-card" aria-labelledby="balances-title">
         <div class="section-heading"><h2 id="balances-title">Your wallet</h2><button id="refresh" class="light-button" type="button" disabled>Refresh balances</button></div>
         <p id="account" class="account">Not connected</p>
@@ -25,6 +26,16 @@
           <div><span class="balance-label">LAND</span><p id="wallet-land" class="balance">-</p></div>
         </div>
       </section>
+
+      <section class="wallet-card pool-card" aria-labelledby="pool-title">
+        <div class="section-heading"><h2 id="pool-title">Pool reserves</h2></div>
+        <p id="pool-account" class="account">-</p>
+        <div class="balances">
+          <div><span class="balance-label">Mock USDC</span><p id="pool-usdc" class="balance">-</p></div>
+          <div><span class="balance-label">LAND</span><p id="pool-land" class="balance">-</p></div>
+        </div>
+      </section>
+      </div>
 
       <div class="workspace">
         <section class="panel" aria-labelledby="trade-title">
