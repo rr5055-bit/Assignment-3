@@ -11,6 +11,11 @@ let ready = false, busy = false, past = false;
 function status(message, state = "pending") {
   $("status").textContent = message;
   $("status").dataset.state = state;
+  // Mirror the status next to the action buttons so MetaMask prompts are never missed.
+  for (const id of ["trade-status", "timeline-status"]) {
+    $(id).textContent = message;
+    $(id).dataset.state = state;
+  }
 }
 
 function readableError(error) {
@@ -73,6 +78,7 @@ async function refresh() {
   const values = await Promise.all([
     pool.currentYear(), pool.pricePerLand(), pool.admin(), pool.liquidityInitialized(),
     usdc.balanceOf(account), land.balanceOf(account),
+    usdc.balanceOf(deployment.pool), land.balanceOf(deployment.pool),
   ]);
   [year, price, admin, initialized] = values;
   if (![0n, 5n].includes(year) || price !== (year === 0n ? 1_000_000n : 5_000_000n)) {
@@ -81,6 +87,8 @@ async function refresh() {
   $("chain-year").textContent = year.toString();
   $("wallet-usdc").textContent = formatUnits(values[4], 6);
   $("wallet-land").textContent = values[5].toString();
+  $("pool-usdc").textContent = formatUnits(values[6], 6);
+  $("pool-land").textContent = values[7].toString();
   ready = true;
   render();
 }
@@ -127,7 +135,7 @@ async function loadSimulation() {
 }
 
 async function confirm(send, label) {
-  status(`${label}: confirm in MetaMask.`);
+  status(`👉 ${label}: open MetaMask (fox icon) and click Confirm.`);
   const tx = await send();
   const item = document.createElement("li");
   const link = document.createElement("a");
@@ -137,7 +145,7 @@ async function confirm(send, label) {
   link.textContent = `${label}: ${tx.hash}`;
   item.append(link);
   $("transactions").append(item);
-  status(`${label}: waiting for confirmation…`);
+  status(`⏳ ${label}: waiting for confirmation… (if another MetaMask request appears next, confirm it too)`);
   const receipt = await tx.wait();
   if (!receipt || receipt.status !== 1) throw new Error(`${label} failed.`);
 }

@@ -26,6 +26,14 @@
         </div>
       </section>
 
+      <section class="wallet-card pool-card" aria-labelledby="pool-title">
+        <div class="section-heading"><h2 id="pool-title">Pool</h2></div>
+        <div class="balances">
+          <div><span class="balance-label">Mock USDC</span><p id="pool-usdc" class="balance">-</p></div>
+          <div><span class="balance-label">LAND</span><p id="pool-land" class="balance">-</p></div>
+        </div>
+      </section>
+
       <div class="workspace">
         <section class="panel" aria-labelledby="trade-title">
           <div class="section-heading"><h2 id="trade-title">Trade LAND</h2><span class="tag">Whole units</span></div>
@@ -40,6 +48,7 @@
           <div class="amount-field"><input id="amount" type="text" inputmode="numeric" autocomplete="off" value="20" aria-describedby="quote" disabled /><span aria-hidden="true">LAND</span></div>
           <p id="quote" class="quote" aria-live="polite">Connect to see a quote.</p>
           <div class="trade-actions"><button id="buy" type="button" disabled>Approve &amp; buy</button><button id="sell" class="secondary" type="button" disabled>Approve &amp; sell</button></div>
+          <p id="trade-status" class="trade-status" aria-hidden="true"></p>
         </section>
 
         <section class="panel" aria-labelledby="simulation-title">
@@ -50,6 +59,7 @@
           <button id="advance" type="button" disabled>Advance 5 Years</button>
           <div class="timeline-actions"><button id="past" class="text-button" type="button" disabled>Return to Year 0</button><button id="present" class="text-button" type="button" disabled>View current year</button></div>
           <p id="view-note" class="note"></p>
+          <p id="timeline-status" class="trade-status" aria-hidden="true"></p>
         </section>
       </div>
 

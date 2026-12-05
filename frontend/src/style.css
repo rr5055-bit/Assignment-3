@@ -80,3 +80,12 @@ a { color: var(--blue); }
 .funding-controls label { display: block; margin-top: 20px; }
 #initialize, #request-usdc { width: 100%; }
 #request-usdc { margin-top: 14px; }
+
+/* Pool balances panel (student addition) */
+.pool-card { margin-top: 16px; background: #0b5563; }
+
+/* Action status shown beside the buttons (student addition) */
+.trade-status { margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-weight: 700; font-size: 1rem; background: #fff4d6; color: #6b4500; }
+.trade-status:empty { display: none; }
+.trade-status[data-state="success"] { background: #dcfce7; color: #14532d; }
+.trade-status[data-state="error"] { background: #fee2e2; color: #7f1d1d; }
