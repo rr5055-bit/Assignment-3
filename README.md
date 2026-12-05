@@ -26,7 +26,7 @@ Use a dedicated test wallet funded with Sepolia ETH for gas. Keep `.env` and you
 
 - **Name:** Vritika Srivastava
 - **NetID:** vs3518
-- **Demo video:** [Google Drive recording](https://drive.google.com/file/d/1hylSciDOnin9vsY5GNA7vsNWXtHcoP8o/view?usp=sharing) (original file: `Screen Recording 2026-12-04 at 10.20.42 PM.mov`)
+- **Demo video:** [Google Drive recording](https://drive.google.com/file/d/1hylSciDOnin9vsY5GNA7vsNWXtHcoP8o/view?usp=sharing) (file: `Vritika_Srivastava_vs3518_Assignment3.mov`, 5 min 21 s, one continuous take; shared as "Anyone with the link")
 
 ### Frontend customization
 
@@ -77,13 +77,16 @@ The provided app only showed wallet balances, so I added a **Pool** panel (`fron
 
 ### Observed balances (mock USDC / LAND)
 
-| Stage | Wallet USDC | Wallet LAND | Pool USDC | Pool LAND |
-| --- | ---: | ---: | ---: | ---: |
-| Initialize pool | 0 | 0 | 1,000 | 100 |
-| Request 100 USDC | 100 | 0 | 900 | 100 |
-| Buy 20 LAND | 80 | 20 | 920 | 80 |
-| Advance five years | 80 | 20 | 920 | 80 |
-| Sell 20 LAND | 180 | 0 | 820 | 100 |
+Balances shown in the app during the recorded demo (they match the expected values and the final on-chain state):
+
+| Stage | Wallet USDC | Wallet LAND | Pool USDC | Pool LAND | Shown in video at |
+| --- | ---: | ---: | ---: | ---: | :---: |
+| Initialize pool | 0 | 0 | 1,000 | 100 | 0:43 |
+| Request 100 USDC | 100 | 0 | 900 | 100 | 1:05 |
+| Buy 20 LAND | 80 | 20 | 920 | 80 | 2:10 |
+| Advance five years | 80 | 20 | 920 | 80 | 2:54 |
+| Sell 20 LAND | 180 | 0 | 820 | 100 | 3:59 |
+| After Return to Year 0 → View current year | 180 | 0 | 820 | 100 | 4:27 (on-chain year still 5) |
 
 ### Where the 100 mock USDC for the sale comes from
 
