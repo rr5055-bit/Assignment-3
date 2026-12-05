@@ -1,3 +1,4 @@
+
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 
@@ -19,6 +20,11 @@ contract LandPool {
 
     constructor(address usdcAddress, address landAddress, address adminAddress) {
         // TODO(student): reject zero addresses and identical token addresses.
+        require(usdcAddress != address(0), "Invalid USDC address");
+        require(landAddress != address(0), "Invalid LAND address");
+        require(adminAddress != address(0), "Invalid admin");
+        require(usdcAddress != landAddress, "Identical tokens");
+
         usdc = IERC20(usdcAddress);
         land = IERC20(landAddress);
         admin = adminAddress;
@@ -30,7 +36,14 @@ contract LandPool {
         // directly in this pool. Set liquidityInitialized atomically.
         // If either mint fails, both token supplies and this flag must roll back.
         // Use the token contracts' typed interfaces for these calls.
-        revert NotImplemented();
+        require(msg.sender == admin, "Only admin");
+        require(currentYear == 0, "Not Year 0");
+        require(!liquidityInitialized, "Already initialized");
+
+        MockUSDC(address(usdc)).mintInitialSupply();
+        LandToken(address(land)).mintInitialSupply();
+
+        liquidityInitialized = true;
     }
 
     function requestUsdc(uint256 usdcAmount) external {
@@ -38,13 +51,21 @@ contract LandPool {
         // Transfer exactly usdcAmount from reserves to msg.sender; never mint.
         // Reject requests above the available USDC balance without changing balances.
         // Repeat requests are allowed in either year, limited by remaining reserves.
-        revert NotImplemented();
+        require(msg.sender == admin, "Only admin");
+        require(liquidityInitialized, "Not initialized");
+        require(usdcAmount > 0, "Invalid amount");
+        require(usdc.balanceOf(address(this)) >= usdcAmount, "Insufficient USDC");
+
+        usdc.safeTransfer(msg.sender, usdcAmount);
     }
 
     function pricePerLand() public view returns (uint256) {
         // TODO(student): return 1 * 10**6 at Year 0, 5 * 10**6 at Year 5.
         // Return mock USDC BASE UNITS per whole LAND, never a floating value.
-        revert NotImplemented();
+        if (currentYear == 0) {
+            return 1 * 10**6;
+        }
+        return 5 * 10**6;
     }
 
     function buy(uint256 landAmount) external {
@@ -52,19 +73,39 @@ contract LandPool {
         // Payment = whole LAND quantity * pricePerLand() (USDC base units).
         // Take approved USDC from msg.sender and send LAND in ONE transaction.
         // Use SafeERC20; any failed leg must revert the entire swap.
-        revert NotImplemented();
+        require(liquidityInitialized, "Not initialized");
+        require(currentYear == 0, "Not Year 0");
+        require(landAmount > 0, "Invalid amount");
+        require(land.balanceOf(address(this)) >= landAmount, "Insufficient LAND");
+
+        uint256 cost = landAmount * pricePerLand();
+
+        usdc.safeTransferFrom(msg.sender, address(this), cost);
+        land.safeTransfer(msg.sender, landAmount);
     }
 
     function advanceFiveYears() external {
         // TODO(student): admin only, liquidity initialized, Year 0 -> Year 5 exactly once.
         // Change only the phase; neither token should move.
-        revert NotImplemented();
+        require(msg.sender == admin, "Only admin");
+        require(liquidityInitialized, "Not initialized");
+        require(currentYear == 0, "Already advanced");
+
+        currentYear = 5;
     }
 
     function sell(uint256 landAmount) external {
         // TODO(student): liquidity initialized, Year 5 only, positive quantity, enough USDC.
         // Take approved LAND from msg.sender, then pay USDC atomically.
         // No arbitrary tokens, variable market prices, or on-chain reset.
-        revert NotImplemented();
+        require(liquidityInitialized, "Not initialized");
+        require(currentYear == 5, "Not Year 5");
+        require(landAmount > 0, "Invalid amount");
+
+        uint256 payment = landAmount * pricePerLand();
+        require(usdc.balanceOf(address(this)) >= payment, "Insufficient USDC");
+
+        land.safeTransferFrom(msg.sender, address(this), landAmount);
+        usdc.safeTransfer(msg.sender, payment);
     }
 }
